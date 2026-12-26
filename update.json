@@ -1,13 +1,13 @@
 {
-  "versionCode": 52,
-  "versionName": "0.3.0-rc.4-r52",
-  "apkUrl": "https://aka.doubaocdn.com/s/V4CIw3NiYd",
-  "githubUrl": "https://github.com/qins7077-beep/DS-Hi-Releases/releases/download/v0.3.0-rc.4-r52/DS-Hi-0.3.0-rc.4-r52.apk",
+  "versionCode": 53,
+  "versionName": "0.3.0-rc.4-r53",
+  "apkUrl": "https://aka.doubaocdn.com/s/z7X0ygKOvb",
+  "githubUrl": "https://github.com/qins7077-beep/DS-Hi-Releases/releases/download/v0.3.0-rc.4-r53/DS-Hi-0.3.0-rc.4-r53.apk",
   "mirrors": [
     "https://ghproxy.net/",
     "https://gh-proxy.com/"
   ],
-  "sha256": "c52a2938a1553088a8f87d84cebeaff8fca3fec77c31e9ae10a0d72f047dc4f3",
-  "sizeBytes": 189528908,
-  "notes": "新增「虚拟屏观测小胶囊」（按你选的方案 1）：以后 AI 在后台虚拟屏帮你干活时，屏幕侧边会自动冒出一个小胶囊（显示「AI 干活中」或批量步数），点一下就能弹出上半屏小窗，实时看它正在干什么、刚做了哪几步；小窗只占上半屏，不耽误你回消息刷别的。AI 干完活、关闭虚拟屏或长时间没动作时小胶囊自动消失，不留残余；遇到密码/支付安全页会自动遮住画面，一键就能把应用放到主屏亲手操作（放好即恢复该应用声音、AI 暂停抢操作）。小胶囊可以左右拖动贴边并记住位置，长按还能选「本次别再弹出」（下次新开任务自动恢复）。"
+  "sha256": "4e82479e6a86db1e3e8477f9b5bee0342c608796e9654e2929b74493be5a9b37",
+  "sizeBytes": 189533004,
+  "notes": "修复虚拟屏观测小窗「看着一顿一顿卡、像幻灯片」的问题。现在点开小窗看 AI 干活时，画面刷新从原来约 1 秒多才跳一下提升到约 5 帧/秒（约每 0.2 秒跟一下），AI 每做完一步小窗也会立即跟刷新画面，局部小变化不再被漏掉；画面没变时悬浮窗不再反复整体重绘，看着更顺、不闪顿。只挂着侧边小胶囊不展开小窗时会自动切换成省电模式（不拉图片、低频查状态），不拖慢 AI 干活，小窗外观布局保持不变。"
 }
