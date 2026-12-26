@@ -1,13 +1,13 @@
 {
-  "versionCode": 53,
-  "versionName": "0.3.0-rc.4-r53",
-  "apkUrl": "https://aka.doubaocdn.com/s/z7X0ygKOvb",
-  "githubUrl": "https://github.com/qins7077-beep/DS-Hi-Releases/releases/download/v0.3.0-rc.4-r53/DS-Hi-0.3.0-rc.4-r53.apk",
+  "versionCode": 54,
+  "versionName": "0.3.0-rc.4-r54",
+  "apkUrl": "https://aka.doubaocdn.com/s/JpnD2vxRkb",
+  "githubUrl": "https://github.com/qins7077-beep/DS-Hi-Releases/releases/download/v0.3.0-rc.4-r54/DS-Hi-0.3.0-rc.4-r54.apk",
   "mirrors": [
     "https://ghproxy.net/",
     "https://gh-proxy.com/"
   ],
-  "sha256": "4e82479e6a86db1e3e8477f9b5bee0342c608796e9654e2929b74493be5a9b37",
-  "sizeBytes": 189533004,
-  "notes": "修复虚拟屏观测小窗「看着一顿一顿卡、像幻灯片」的问题。现在点开小窗看 AI 干活时，画面刷新从原来约 1 秒多才跳一下提升到约 5 帧/秒（约每 0.2 秒跟一下），AI 每做完一步小窗也会立即跟刷新画面，局部小变化不再被漏掉；画面没变时悬浮窗不再反复整体重绘，看着更顺、不闪顿。只挂着侧边小胶囊不展开小窗时会自动切换成省电模式（不拉图片、低频查状态），不拖慢 AI 干活，小窗外观布局保持不变。"
+  "sha256": "bf1b64640ead82ddc7a34c86990ed8cfb043bf698c0152533f82d5f9ec742a52",
+  "sizeBytes": 189549388,
+  "notes": "大幅重做虚拟屏实时观看的传输和刷新方式（参考成熟投屏项目 scrcpy 的做法）：画面改为专用通道连续直推，不再反复新建连接、转成文字来回传；画面处理快了很多，也不会越播越慢。AI 干活时点开小窗看，动作和滑动明显更连贯；只看小胶囊时不拉画面更省电。小窗样子和按钮不变，密码等安全页面依旧自动遮挡。"
 }
