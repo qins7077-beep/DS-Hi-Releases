@@ -1,8 +1,13 @@
 {
-  "versionCode": 49,
-  "versionName": "0.3.0-rc.4-r49",
-  "apkUrl": "https://github.com/qins7077-beep/DS-Hi-Releases/releases/download/v0.3.0-rc.4-r49/DS-Hi-0.3.0-rc.4-r49.apk",
-  "sha256": "5a695180e4e4ced41d07c68ea04e2102b3b8be573377c3ee366faaac294c5854",
-  "sizeBytes": 189426508,
-  "notes": "这次主要把聊天页打字时的键盘手感调顺了：上一版键盘弹出、收起时会先跳一下、停一下再落位，偶尔还在输入框和聊天文字之间留出一段空白。这次参考了你给的 deepseek-harness-android-app 项目的源码写法和它公开反馈里的踩坑教训，改成跟着手机系统原生的键盘动画平滑缩放，去掉中途停顿和事后补跳，也不再去抢聊天列表自己的滚动位置；同时让键盘适配规则在页面第一帧就提前就位，减少刚进聊天时的闪跳。之前防输入框卡住的“加载超时点一下重载”提示继续保留。升级不用重新解压内核数据，聊天记录、插件和设置都会保留。"
+  "versionCode": 50,
+  "versionName": "0.3.0-rc.4-r50",
+  "apkUrl": "https://aka.doubaocdn.com/s/A02tEfG8UA",
+  "githubUrl": "https://github.com/qins7077-beep/DS-Hi-Releases/releases/download/v0.3.0-rc.4-r50/DS-Hi-0.3.0-rc.4-r50.apk",
+  "mirrors": [
+    "https://ghproxy.net/",
+    "https://gh-proxy.com/"
+  ],
+  "sha256": "180a1d3116cc8aa23e897a896a57a841daa0ed01632110e43abae0a7ec49ae77",
+  "sizeBytes": 189442892,
+  "notes": "这次把 App 里下载新版慢、容易卡住的问题彻底换了一套办法：下载时优先走国内豆包高速线路；万一豆包线路连不上或速度太慢，手机会现场测速挑出当前最快的国内加速节点接着下；再不行最后走官方地址直连保底。中途断网不用干等，会自动接着已下载的部分继续下，不会从头再来；下载时能看到实时速度和当前来源。也修好了以前暂停后「继续下载」老盯着旧地址、以及线上已经出了更新的版本按钮却还让你续旧版的问题。安装前照样严格核对签名和完整性，数据与插件照常保留。"
 }
