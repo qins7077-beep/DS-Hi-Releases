@@ -1,13 +1,13 @@
 {
-  "versionCode": 59,
-  "versionName": "0.3.0-rc.4-r59",
-  "apkUrl": "https://aka.doubaocdn.com/s/yG68h0zgPa",
-  "githubUrl": "https://github.com/qins7077-beep/DS-Hi-Releases/releases/download/v0.3.0-rc.4-r59/DS-Hi-0.3.0-rc.4-r59.apk",
+  "versionCode": 60,
+  "versionName": "0.3.0-rc.4-r60",
+  "apkUrl": "https://aka.doubaocdn.com/s/ozMwK8r3LL",
+  "githubUrl": "https://github.com/qins7077-beep/DS-Hi-Releases/releases/download/v0.3.0-rc.4-r60/DS-Hi-0.3.0-rc.4-r60.apk",
   "mirrors": [
     "https://ghproxy.net/",
     "https://gh-proxy.com/"
   ],
-  "sha256": "9e65cc34a47d3943a747019dae333aba000b506ef424a49cd33b0e0534aceb4c",
-  "sizeBytes": 189659980,
-  "notes": "### 为什么改（用户真机拍板）\n- 用户真机确认 r58 的「Klein 消融编码器」开关已经开启过，但当时只下载了 Klein 一个模型，实测「**刚刚试了一下消融的作用几乎没有**」，并明确判断「**我觉得这个功能不如云端**」。最终指令原话：「**咱们直接换模型就行了，也用不了消融这种模式，我去把现在的模型卸载了，然后你把这个功能删除了就行，明白吗？**」\n- 根因复盘：给 Klein 换「编剧（文本编码器）」只改了理解提示词的过滤习惯，改不了「画师（DiT 模型本体）」自身的审美与训练分布，对出图题材/风格放开度的提升天然微弱；既然用户要的是「换更合适的模型直接画」，正确做法是**彻底删掉无效的双编剧包袱，把非蒸馏、细节更好、风格更放得开的标准版 SDXL 模型上架为主力，并把「这次用哪个模型」的选择权明明白白交到人手里**。\n- 边界重申：「云端帮写词」用户明确说过「不用做」，本版及后续未获明确要求前均不开发；本版也未接入任何云端生图 API，仍是纯本地 NPU 生图。\n\n### 改了什么\n1. **彻底删除 r58「双编剧 / 消融编码器」代码（零残留）**：\n   - 删除 4 个 r58 新增文件：`LocalImageEncoderPolicy.java`、`LocalImageEncoderPolicyTest.java`、`LocalImageEncoderSwitch.java`、`LocalImageEncoderPanel.java`；`scripts/test-core.sh` 移除对应编译与执行行；`RepoRulesTest` 删除 `sectionLocalImageEncoderR58`。\n   - `LocalImageEngine.java` **恢复至与 r57 逐字节一致**（`git diff d873042~1` 核验零差异）：移除 `Request.forceAblEncoder`、`servingAblMode`/`mCurrentRequestWantAbl`/`mLastRunUsedAbl`/`ablFallbackActive`、影子目录切换、常驻复用消融匹配、运行异常回退重画分支及 `encoder_used`/`encoder_fallback_note` 字段注入；**完整保留 r57 已验证的绑核（taskset 掩码）/ SDXL lowram 极速档回退/计时解剖逻辑**。\n   - `LocalImageStudioEntry` 移除 `LocalImageEncoderPanel.attach` 挂载（控制台「🧠 Klein 编剧模式」小卡消失）；`LocalImageStudioActivity` 移除结果文案里 `encoder_used`/`encoder_fallback_note` 拼接（保留 r57 `perfNote`/`pinText` 耗时解剖与「已自动避开不稳档位」提示）；`MainActivity` 仍零相关引用。\n2. **手机残留文件一次性安全清理（自动释放最多约 2.21GB 私有空间）**：\n   - 在 `LocalImageManager` 构造函数末尾执行 `cleanupLegacyAblLeftovers()`（用户打开本地画室、展开本地生图或 AI 调本地生图工具触发 Manager 单例时自动跑一次，写 `legacy_abl_cleaned_r59=true` 标记防重复执行；只做 unlink 不读大文件内容，耗时毫秒级）。\n   - 清理清单严格白名单：`.downloads/llm_abl.gguf.part`、`flux2_klein_4b/llm_abl.gguf`、`flux2_klein_4b/.dsh_abl_verified`；对影子目录 `flux2_klein_4b.abl_view/` 下 4 个固定链接名（`llm.gguf`/`dit-convrot.safetensors`/`vae.safetensors`/`tokenizer.json`）用 `Os.lstat` + `Os.remove` **只解软链接本身**（`remove(3)` 绝不跟随链接删目标原文件），最后只对空"
+  "sha256": "d600b0a71ad6622692fc344cdbe9412d2e13c4b31309c41358984bbb41d31f04",
+  "sizeBytes": 189684556,
+  "notes": "r60 后台保活融合版（参考手机版 DSH 星数前五做法，已过滤坑点）：\n1. 修「切后台聊天模型重连」：新增专用前台守护（低优先级静音通知，点击直接回聊天页）+ 按需 CPU 唤醒锁（干活/刚干活时锁 60 秒空闲宽限、单次最长 10 分钟、不拿 WiFi 锁、不抢音频焦点）+ 内核网页通道心跳调宽到 15 秒。切到设置或其它 App 再回来，聊天不再容易转圈重连。\n2. 控制台「权限体检」新增「后台保活」卡片：保活总开关（默认开）、长任务防强杀（静音音频，默认关，建议锁屏跑长任务再开）、电池后台白名单开关、「后台/自启动省电设置」一键直达页（按小米/红米/华为/荣耀/OPPO/vivo/三星自动匹配）。\n3. 划卡=彻底关闭：在「最近任务」划掉 DS Hi 卡片即完整停止本地内核与三座 MCP 桥，绝不背后偷偷复活。\n4. 避坑承诺：不做内置 Play 版谷歌扫码登录（国行无 GMS）；只用官方开源纯净运行时（不打包源码不明的社区 fork）；不拿麦不弹录音提示、不用悬浮窗权限、不打扰主屏声音。\n注意：① 升级后第一次进「权限体检」若提示未加入电池白名单，点一下加入即可（国行 ROM 不加白名单，省电策略仍可能在长时间锁屏后限制后台）；② 小米等机型私有自启动页厂商常拦第三方跳转，若直达失败会自动退到应用详情页，按提示手动开一下即可，厂商私有开关不冒充已开启；③ 本地 AI 正在跑重活时后台保活更稳，纯云端聊天切后台停几秒属于系统正常休眠；④ 升级后第一次启动若心跳配置需重载，会自动重启一次内核生效。"
 }
