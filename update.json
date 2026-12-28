@@ -1,13 +1,13 @@
 {
-  "versionCode": 54,
-  "versionName": "0.3.0-rc.4-r54",
-  "apkUrl": "https://aka.doubaocdn.com/s/JpnD2vxRkb",
-  "githubUrl": "https://github.com/qins7077-beep/DS-Hi-Releases/releases/download/v0.3.0-rc.4-r54/DS-Hi-0.3.0-rc.4-r54.apk",
+  "versionCode": 55,
+  "versionName": "0.3.0-rc.4-r55",
+  "apkUrl": "https://aka.doubaocdn.com/s/9xYS6PgVCM",
+  "githubUrl": "https://github.com/qins7077-beep/DS-Hi-Releases/releases/download/v0.3.0-rc.4-r55/DS-Hi-0.3.0-rc.4-r55.apk",
   "mirrors": [
     "https://ghproxy.net/",
     "https://gh-proxy.com/"
   ],
-  "sha256": "bf1b64640ead82ddc7a34c86990ed8cfb043bf698c0152533f82d5f9ec742a52",
-  "sizeBytes": 189549388,
-  "notes": "大幅重做虚拟屏实时观看的传输和刷新方式（参考成熟投屏项目 scrcpy 的做法）：画面改为专用通道连续直推，不再反复新建连接、转成文字来回传；画面处理快了很多，也不会越播越慢。AI 干活时点开小窗看，动作和滑动明显更连贯；只看小胶囊时不拉画面更省电。小窗样子和按钮不变，密码等安全页面依旧自动遮挡。"
+  "sha256": "bfe842970aca5b8f132b93c002ce919ea8a33b712e59219901f96b8622f2fb92",
+  "sizeBytes": 189623116,
+  "notes": "本地生图新增给人直接用的「本地画室」界面（控制台「本地生图」卡顶部点「🎨 打开本地画室」进入），和聊天里叫 AI 画图并行使用：自己写一句话就能画（纯本地不花聊天额度）；也可以从相册选照片「改整张」或「涂哪改哪」（手指在图上涂蓝想改的地方，配小/中/大笔、橡皮擦、撤销、清空工具条）；还有「保脸换装」（用 Klein 模型换姿势/衣服/场景尽量保脸）。专业参数全部藏好，自动挑模型、自动调步数；「✨ 帮我想词」改为纯本地词库润色，离线 0.1 秒出结果不联网。画好的图自动存相册，下方历史小缩略图可点回任意一版继续改或分享；缺模型时点按钮自动跳回控制台展开下载卡（模型仍只由你手动下载确认）。"
 }
