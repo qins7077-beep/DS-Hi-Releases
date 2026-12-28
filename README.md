@@ -4,10 +4,10 @@
 
 ## 最新版本
 
-- 当前版本：`0.3.0-rc.4-r57`
-- App 内更新主下载源（经验证）：https://aka.doubaocdn.com/s/9P8wj9fVu2
-- GitHub 固定归档地址：https://github.com/qins7077-beep/DS-Hi-Releases/releases/download/v0.3.0-rc.4-r57/DS-Hi-0.3.0-rc.4-r57.apk
-- SHA-256：`a8bbd18b09799834cd01ea076aa133844eb63c072a69350891a0472777535efc`
+- 当前版本：`0.3.0-rc.4-r58`
+- App 内更新主下载源（经验证）：https://aka.doubaocdn.com/s/Sltn6kf74Q
+- GitHub 固定归档地址：https://github.com/qins7077-beep/DS-Hi-Releases/releases/download/v0.3.0-rc.4-r58/DS-Hi-0.3.0-rc.4-r58.apk
+- SHA-256：`34af77017efd6edcacd4227a0c75d2758ddafa5dad00218803a47832e32e2df0`
 - 文件大小：约 180.9 MB
 
 ## 说明
