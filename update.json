@@ -1,13 +1,13 @@
 {
-  "versionCode": 55,
-  "versionName": "0.3.0-rc.4-r55",
-  "apkUrl": "https://aka.doubaocdn.com/s/9xYS6PgVCM",
-  "githubUrl": "https://github.com/qins7077-beep/DS-Hi-Releases/releases/download/v0.3.0-rc.4-r55/DS-Hi-0.3.0-rc.4-r55.apk",
+  "versionCode": 56,
+  "versionName": "0.3.0-rc.4-r56",
+  "apkUrl": "https://aka.doubaocdn.com/s/JpxOte4Y1Q",
+  "githubUrl": "https://github.com/qins7077-beep/DS-Hi-Releases/releases/download/v0.3.0-rc.4-r56/DS-Hi-0.3.0-rc.4-r56.apk",
   "mirrors": [
     "https://ghproxy.net/",
     "https://gh-proxy.com/"
   ],
-  "sha256": "bfe842970aca5b8f132b93c002ce919ea8a33b712e59219901f96b8622f2fb92",
+  "sha256": "5424b615e6abf3afb033e13e61ac7038554bd0d1c054624ea433f73095367238",
   "sizeBytes": 189623116,
-  "notes": "本地生图新增给人直接用的「本地画室」界面（控制台「本地生图」卡顶部点「🎨 打开本地画室」进入），和聊天里叫 AI 画图并行使用：自己写一句话就能画（纯本地不花聊天额度）；也可以从相册选照片「改整张」或「涂哪改哪」（手指在图上涂蓝想改的地方，配小/中/大笔、橡皮擦、撤销、清空工具条）；还有「保脸换装」（用 Klein 模型换姿势/衣服/场景尽量保脸）。专业参数全部藏好，自动挑模型、自动调步数；「✨ 帮我想词」改为纯本地词库润色，离线 0.1 秒出结果不联网。画好的图自动存相册，下方历史小缩略图可点回任意一版继续改或分享；缺模型时点按钮自动跳回控制台展开下载卡（模型仍只由你手动下载确认）。"
+  "notes": "紧急修复上一版（r55）一点「打开本地画室」就立刻闪退的问题。原因是界面刷新代码里有一处类型转换括号写法优先级出错，把文字按钮误当成父容器去转换导致页面刚启动就报错退出（跟你的手机、权限、已下载的模型都没关系）。现已改为直接持有标签栏本身并安全遍历子按钮，另加固了画笔记录的多线程读写保护，并新增了防再犯的自动检查。直接覆盖安装 r56 即可正常使用本地画室，原有数据与已下载模型不受影响。"
 }
